@@ -104,8 +104,8 @@ typedef enum
 /** Enumeration used to set interrupt vector state */
 typedef enum
 {
-    NVIC_STATE_ERROR = 0u, /**< Processing request failed  */
-    NVIC_STATE_OK,         /**< Processing request succeed */
+    NVIC_REQUEST_ERROR = 0u, /**< Processing request failed  */
+    NVIC_REQUEST_OK,         /**< Processing request succeed */
 }   nvic_RequestState_t;
 
 

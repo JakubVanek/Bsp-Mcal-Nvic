@@ -176,18 +176,18 @@ uint32_t Nvic_Get_StackPointerAddr( void )
  */
 nvic_RequestState_t Nvic_Set_PeriphIrq_Handler( nvic_PeriphIrqList_t irqId, const nvic_IsrCallback_t irqHandler )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( ( NVIC_PERIPH_IRQ_SIZE > irqId      ) &&
         ( NVIC_NULL_PTR       != irqHandler )    )
     {
         nvic_IrqVectTable.PeriphIrq[ irqId ] = irqHandler;
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
@@ -207,17 +207,17 @@ nvic_RequestState_t Nvic_Set_PeriphIrq_Handler( nvic_PeriphIrqList_t irqId, cons
  */
 nvic_RequestState_t Nvic_Get_PeriphIrq_Handler( nvic_PeriphIrqList_t irqId, nvic_IsrCallback_t *irqHandler )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( NVIC_PERIPH_IRQ_SIZE > irqId )
     {
         *irqHandler = nvic_IrqVectTable.PeriphIrq[ irqId ];
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
@@ -237,17 +237,17 @@ nvic_RequestState_t Nvic_Get_PeriphIrq_Handler( nvic_PeriphIrqList_t irqId, nvic
  */
 nvic_RequestState_t Nvic_Set_PeriphIrq_Prio( nvic_PeriphIrqList_t irqId, nvic_IrqPrio_t irqPrio )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( NVIC_PERIPH_IRQ_SIZE > irqId )
     {
         NVIC->IPR[((uint32_t)irqId)] = (uint8_t)((irqPrio << (8u - NVIC_PRIO_BITS)) & (uint32_t)0xFFUL);
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
@@ -267,17 +267,17 @@ nvic_RequestState_t Nvic_Set_PeriphIrq_Prio( nvic_PeriphIrqList_t irqId, nvic_Ir
  */
 nvic_RequestState_t Nvic_Get_PeriphIrq_Prio( nvic_PeriphIrqList_t irqId, nvic_IrqPrio_t *irqPrio )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( NVIC_PERIPH_IRQ_SIZE > irqId )
     {
         *irqPrio = (((uint32_t)NVIC->IPR[((uint32_t)irqId)] >> (8u - NVIC_PRIO_BITS)));
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
@@ -296,7 +296,7 @@ nvic_RequestState_t Nvic_Get_PeriphIrq_Prio( nvic_PeriphIrqList_t irqId, nvic_Ir
  */
 nvic_RequestState_t Nvic_Set_PeriphIrq_Active( nvic_PeriphIrqList_t irqId )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( NVIC_PERIPH_IRQ_SIZE > irqId )
     {
@@ -311,11 +311,11 @@ nvic_RequestState_t Nvic_Set_PeriphIrq_Active( nvic_PeriphIrqList_t irqId )
 
         __COMPILER_BARRIER();
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
@@ -334,7 +334,7 @@ nvic_RequestState_t Nvic_Set_PeriphIrq_Active( nvic_PeriphIrqList_t irqId )
  */
 nvic_RequestState_t Nvic_Set_PeriphIrq_Inactive( nvic_PeriphIrqList_t irqId )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( NVIC_PERIPH_IRQ_SIZE > irqId )
     {
@@ -348,11 +348,11 @@ nvic_RequestState_t Nvic_Set_PeriphIrq_Inactive( nvic_PeriphIrqList_t irqId )
         __DSB();
         __ISB();
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
@@ -371,7 +371,7 @@ nvic_RequestState_t Nvic_Set_PeriphIrq_Inactive( nvic_PeriphIrqList_t irqId )
  */
 nvic_RequestState_t Nvic_Set_PeriphIrq_Pending( nvic_PeriphIrqList_t irqId, nvic_IrqFlag_t irqFlag )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( NVIC_PERIPH_IRQ_SIZE > irqId )
     {
@@ -386,11 +386,11 @@ nvic_RequestState_t Nvic_Set_PeriphIrq_Pending( nvic_PeriphIrqList_t irqId, nvic
             NVIC->ICPR[(((uint32_t)irqId) >> 5UL)] = (uint32_t)(1UL << (((uint32_t)irqId) & 0x1FUL));
         }
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
@@ -410,7 +410,7 @@ nvic_RequestState_t Nvic_Set_PeriphIrq_Pending( nvic_PeriphIrqList_t irqId, nvic
  */
 nvic_RequestState_t Nvic_Get_PeriphIrq_Pending( nvic_PeriphIrqList_t irqId, nvic_IrqFlag_t *irqFlag )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( NVIC_PERIPH_IRQ_SIZE > irqId )
     {
@@ -425,11 +425,11 @@ nvic_RequestState_t Nvic_Get_PeriphIrq_Pending( nvic_PeriphIrqList_t irqId, nvic
             *irqFlag = NVIC_IRQ_INACTIVE;
         }
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
@@ -449,18 +449,18 @@ nvic_RequestState_t Nvic_Get_PeriphIrq_Pending( nvic_PeriphIrqList_t irqId, nvic
  */
 nvic_RequestState_t Nvic_Set_CoreIrq_Handler( nvic_CoreIrqList_t irqId, const nvic_IsrCallback_t irqHandler )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( ( NVIC_CORE_IRQ_SIZE > irqId        ) &&
         ( NVIC_NULL_PTR       != irqHandler )    )
     {
         nvic_IrqVectTable.CoreIrq[ irqId ] = irqHandler;
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
@@ -480,17 +480,17 @@ nvic_RequestState_t Nvic_Set_CoreIrq_Handler( nvic_CoreIrqList_t irqId, const nv
  */
 nvic_RequestState_t Nvic_Get_CoreIrq_Handler( nvic_CoreIrqList_t irqId, nvic_IsrCallback_t *irqHandler )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( NVIC_CORE_IRQ_SIZE > irqId )
     {
         *irqHandler = nvic_IrqVectTable.CoreIrq[ irqId ];
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
@@ -510,7 +510,7 @@ nvic_RequestState_t Nvic_Get_CoreIrq_Handler( nvic_CoreIrqList_t irqId, nvic_Isr
  */
 nvic_RequestState_t Nvic_Set_CoreIrq_Prio( nvic_CoreIrqList_t irqId, nvic_IrqPrio_t irqPrio )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( NVIC_CORE_IRQ_SIZE > irqId )
     {
@@ -518,11 +518,11 @@ nvic_RequestState_t Nvic_Set_CoreIrq_Prio( nvic_CoreIrqList_t irqId, nvic_IrqPri
 
         SCB->SHPR[(((uint32_t)irqId) & 0xFUL)-4UL] = (uint8_t)((irqPrio << (8U - NVIC_PRIO_BITS)) & (uint32_t)0xFFUL);
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
@@ -542,17 +542,17 @@ nvic_RequestState_t Nvic_Set_CoreIrq_Prio( nvic_CoreIrqList_t irqId, nvic_IrqPri
  */
 nvic_RequestState_t Nvic_Get_CoreIrq_Prio( nvic_CoreIrqList_t irqId, nvic_IrqPrio_t *irqPrio )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( NVIC_CORE_IRQ_SIZE > irqId )
     {
         *irqPrio = (uint32_t)SCB->SHPR[(((uint32_t)irqId) & 0xFUL)-4UL] >> (8U - NVIC_PRIO_BITS);
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
@@ -571,18 +571,18 @@ nvic_RequestState_t Nvic_Get_CoreIrq_Prio( nvic_CoreIrqList_t irqId, nvic_IrqPri
  */
 nvic_RequestState_t Nvic_Set_DefaultHandler( nvic_IsrCallback_t defaultHandler )
 {
-    nvic_RequestState_t returnState = NVIC_STATE_ERROR;
+    nvic_RequestState_t returnState = NVIC_REQUEST_ERROR;
 
     if( NVIC_NULL_PTR != defaultHandler )
     {
         nvic_DefaultHandler = defaultHandler;
 
-        returnState = NVIC_STATE_OK;
+        returnState = NVIC_REQUEST_OK;
     }
     else
     {
         /* Null pointer assigned */
-        returnState = NVIC_STATE_ERROR;
+        returnState = NVIC_REQUEST_ERROR;
     }
 
     return ( returnState );
