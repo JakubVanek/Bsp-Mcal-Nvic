@@ -17,7 +17,7 @@ extern "C" {
 #endif
 
 /* ============================== INCLUDES ================================== */
-#include "Nvic_Types.h"                      /* Module types definition        */
+#include "Nvic_Types.h"                     /* Module types definition        */
 /* ============================== TYPEDEFS ================================== */
 
 /* ========================== SYMBOLIC CONSTANTS ============================ */
@@ -28,11 +28,11 @@ extern "C" {
 
 /* ========================= EXPORTED FUNCTIONS ============================= */
 
-nvic_ModuleVersion_t     Nvic_Get_ModuleVersion           ( void );
+nvic_ModuleVersion_t        Nvic_Get_ModuleVersion      ( void );
 
-void                        Nvic_Init                        ( void );
-void                        Nvic_Deinit                      ( void );
-void                        Nvic_Task                        ( void );
+void                        Nvic_Init                   ( void );
+void                        Nvic_Deinit                 ( void );
+void                        Nvic_Task                   ( void );
 
 uint32_t                    Nvic_Get_StackPointerAddr   ( void );
 
