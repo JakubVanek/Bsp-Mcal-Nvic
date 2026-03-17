@@ -341,7 +341,7 @@ nvic_RequestState_t Nvic_Set_PeriphIrq_Inactive( nvic_PeriphIrqList_t irqId )
         /* Down-shift bits of 31 to get interrupt enable register offset */
         uint32_t irqDisableRegOffset = ( (uint32_t) irqId ) >> 5u;
 
-        uint32_t irqDeactivationMask = ( uint32_t )( 1u << ( ( ( uint32_t ) irqId ) & 0x1 ) );
+        uint32_t irqDeactivationMask = ( uint32_t )( 1u << ( ( ( uint32_t ) irqId ) & 0x1FUL ) );
 
         NVIC->ICER[ irqDisableRegOffset ] = irqDeactivationMask;
 
